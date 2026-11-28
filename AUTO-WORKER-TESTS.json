@@ -1,0 +1,17 @@
+{
+  "samples": 120,
+  "zeroWindows": 0,
+  "minRms": 0.010427671816333148,
+  "mediaAdvance": 5.457281999999999,
+  "waitingEvents": 0,
+  "workerFrames": 33,
+  "thread": "worker",
+  "fft": 8192,
+  "mainMaxMs": 3.300000000745058,
+  "computeMaxMs": 11.299999999813735,
+  "roundTripMaxMs": 17.90000000037253,
+  "skipped": 0,
+  "exactWorkerFrameComparisons": 32,
+  "fallbackPlayback": true,
+  "pageErrors": []
+}

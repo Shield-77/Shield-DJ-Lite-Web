@@ -1,0 +1,15 @@
+{
+  "configurations": 8,
+  "exactFloat32Samples": true,
+  "identicalWetDryAndCacheKey": true,
+  "identicalOutputGain": true,
+  "settings": {
+    "reverb": 4,
+    "wet": 100,
+    "roomSeconds": 1.25,
+    "roomTone": 1,
+    "roomPre": 60,
+    "long": false,
+    "volume": 57
+  }
+}

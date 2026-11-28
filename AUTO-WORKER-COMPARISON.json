@@ -1,0 +1,21 @@
+{
+  "method": "Single headless Chromium synthetic playback run per version; maximum main-thread analysis time, not total CPU or physical audio continuity",
+  "1.55": {
+    "mainMaxMs": 7.900000000372529,
+    "workerComputeMaxMs": null,
+    "workerFrames": 0,
+    "frames": 24,
+    "waiting": 0,
+    "thread": "main",
+    "fft": 8192
+  },
+  "1.56": {
+    "mainMaxMs": 2.099999999627471,
+    "workerComputeMaxMs": 9,
+    "workerFrames": 24,
+    "frames": 24,
+    "waiting": 0,
+    "thread": "worker",
+    "fft": 8192
+  }
+}

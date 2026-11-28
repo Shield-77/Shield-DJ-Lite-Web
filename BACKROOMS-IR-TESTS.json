@@ -1,0 +1,11 @@
+{
+  "longRoomConfigurations": 120,
+  "exactFloat32Samples": true,
+  "backroomsMatchesLibre": true,
+  "rateList": [
+    32000,
+    44100,
+    48000,
+    96000
+  ]
+}

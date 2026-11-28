@@ -5,23 +5,23 @@
 
 **Free, open-source, offline audio player and live remix studio for ChromeOS.**
 
-![Version](https://img.shields.io/badge/version-1.43-76d7f5)
+![Version](https://img.shields.io/badge/version-1.56-76d7f5)
 ![License](https://img.shields.io/badge/license-GPL--3.0--only-blue)
 ![Runtime](https://img.shields.io/badge/runtime-local%20HTML-92dca4)
 
-**v1.43 STUDIO ROOM** · Classic interface · Single HTML file · No installation
+**v1.56 MASTER STUDIO** · Classic interface · Single HTML file · No installation
 
 [Download ZIP](https://github.com/Shield-77/Shield-DJ-Lite-Web/archive/refs/heads/main.zip) · [Download HTML](https://github.com/Shield-77/Shield-DJ-Lite-Web/blob/main/index.html) · [Source history](https://github.com/Shield-77/Shield-DJ-Lite-Web/commits/main/) · [Issues](https://github.com/Shield-77/Shield-DJ-Lite-Web/issues)
 
-## What's new in 1.43 STUDIO ROOM
+## What's new in 1.56 MASTER STUDIO
 
-- STUDIO ROOM: a new short, fully wet room preset based on Shield-77's own LIBRE settings (0.30 s, natural tone, zero pre-delay, 100% mix), confirmed by the creator's listening test. Bass and EQ remain independent.
-- Faster bass-reactive SHAKE: up to 60 updates per second, shorter FFT window and improved transient detection.
-- The visualizer listens to the final processed audio, including EQ, bass shaping, quality reduction, remix, reverb, compression and volume.
-- Larger, slower VINYL display with an expandable deck.
-- Adaptive ROCK STUDIO and independent LIBRE reverb controls remain available.
+- AUTO and adaptive EXTERIEUR use a dedicated local Web Worker for spectral statistics, the exact curve solver and stereo peak/RMS simulation. One in-flight analysis maximum; stale results after track changes, seeks or pauses are discarded. A synchronous fallback preserves playback if the Worker is unavailable.
+- The 8192-point stereo FFT, 250 ms analysis cadence when the Worker is available and keeps up, 42 candidate curves, seven EQ bands, gain limits and room impulses are unchanged. No mandatory rock preference or intensity slider; original audio is an eligible choice.
+- CONCERT LIVE reproduces Shield-77's own LIBRE preset: 100% mix, 1.25 s, NATURAL tone, 60 ms pre-delay. BACKROOMS: 100% mix, 3.50 s, DARK tone, 100 ms pre-delay. STUDIO ROOM remains independent.
+- Long reverb transitions avoid overlapping expensive convolutions, with a temporary direct path during warm-up. Inactive resampling processing is disconnected where supported. Durations up to 5 s remain available.
+- Playback/import race-condition fixes, pause/seek handling, additional manual EQ presets and reduced redundant computation since 1.43. Original interface and single-file offline design retained.
 
-[Latest version details and test notes](#143-studio-room)
+**Software validation (1.56):** 32 exact Worker/main analysis comparisons; 120 exact long-room comparisons; 8 exact CONCERT LIVE preset comparisons; existing DSP, stability and visual checks. In a separate synthetic headless Chromium test with AUTO, BACKROOMS, DEEP + PUNCH, original audio quality and SHAKE, 120 sampled output windows had no silent window or media waiting event. One 24-frame comparison per version showed maximum main-thread analysis time of 7.9 ms (1.55) versus 2.1 ms (1.56). The Worker does not eliminate the cost of the convolution or guarantee physical audio continuity. The creator's physical Chromebook must still validate the reported dropouts. No music is distributed.
 
 ## About
 
@@ -39,7 +39,7 @@ No installer, account, subscription, server, developer mode or administrator acc
 
 [![Download latest SHIELD DJ Lite Web ZIP (QR code)](qr.svg)](https://github.com/Shield-77/Shield-DJ-Lite-Web/archive/refs/heads/main.zip)
 
-Scan to download the current main-branch ZIP, including v1.43 STUDIO ROOM. The same QR code remains valid for subsequent main-branch updates.
+Scan to download the current main-branch ZIP, including v1.56 MASTER STUDIO. The same QR code remains valid for subsequent main-branch updates.
 
 ## Audio studio
 
@@ -47,13 +47,13 @@ Scan to download the current main-branch ZIP, including v1.43 STUDIO ROOM. The s
 | --- | --- |
 | Pitch and speed | Linked, 0.250x–2.000x, 0.001x slider resolution; buttons and arrows advance by 0.025x. The display reads the actual browser playback rate. |
 | Quality | ORIGINAL bypass or 1–20 kHz in 1 kHz steps, Q16/PCM16 resampling adapted from Shield Theme Maker. Independent of pitch and glitch. |
-| EQ | ROCK STUDIO (adaptive), POP STUDIO, POP ROCK STUDIO, AUTO STUDIO, Jazz, Clair, Extérieur, Classique; seven native filter nodes reused. |
+| EQ | AUTO, ROCK STUDIO (adaptive), POP STUDIO, POP ROCK STUDIO, ELECTRO STUDIO, ACOUSTIQUE, DOUX, Jazz, Clair, Extérieur (adaptive), Classique; seven native filter nodes reused. |
 | BASS STUDIO | PUNCH, DEEP BASS, ROCK DRIVE, DEEP + PUNCH; separate low, impact and corrective bands. |
-| Reverb | Stereo synthesized convolution, STUDIO ROOM, CONCERT, CONCERT LIVE, CATHEDRALE, EXTRA and LIBRE. LIBRE has independent mix (0–100%), duration (0.30–5.00 s), tone and pre-delay (0–100 ms). LONG remains available for fixed presets. |
+| Reverb | Stereo synthesized convolution, STUDIO ROOM, CONCERT, CONCERT LIVE, CATHEDRALE, EXTRA, BACKROOMS and LIBRE. LIBRE has independent mix (0–100%), duration (0.30–5.00 s), tone and pre-delay (0–100 ms). LONG remains available for supported fixed presets; not for STUDIO ROOM, CONCERT LIVE or BACKROOMS. |
 | Glitch Lab | Adaptive Glitch, Tape Wobble, Ghost Echo, Robot, Reverse Grains, Buffer Shatter; adjustable intensity. |
 | Audio focus | Experimental VOICE ONLY and INSTRUMENT ONLY, based on stereo and frequency filtering, not AI source separation. |
 
-CONCERT LIVE is inspired by measurements of a privately supplied concert recording. It is a synthetic room response, not a measured reconstruction of the venue. No recording is included. Smooth parameter transitions and output dynamics protection are retained; they are not a guarantee against clipping in every combination of effects.
+CONCERT LIVE and BACKROOMS reproduce the creator's LIBRE presets as specified above. Smooth parameter transitions and output dynamics protection are not a guarantee against clipping or dropouts in every combination of effects.
 
 ## Visual Studio
 
@@ -102,7 +102,7 @@ See [development history and prior test notes](DEVELOPMENT.md) for previous vers
 
 ## v1.34: adaptive engine and device benchmark
 
-AUTO STUDIO is optional. It samples the unprocessed input with a native 2048-point analyser every 250 ms, estimates six spectral bands, and gradually adjusts four existing EQ bands. Corrections are bounded between -2.5 and +2 dB depending on the band, with -4 dB headroom. It is a lightweight heuristic, not machine learning or source separation. Analysis disconnects on pause, buffering, hidden tabs and other EQ selections; the previous correction is held when analysis is paused. Track changes and seeking reset the correction.
+Historical implementation (superseded by v1.56): AUTO STUDIO is optional. It samples the unprocessed input with a native 2048-point analyser every 250 ms, estimates six spectral bands, and gradually adjusts four existing EQ bands. Corrections are bounded between -2.5 and +2 dB depending on the band, with -4 dB headroom. It is a lightweight heuristic, not machine learning or source separation. Analysis disconnects on pause, buffering, hidden tabs and other EQ selections; the previous correction is held when analysis is paused. Track changes and seeking reset the correction.
 
 Calibration used four privately supplied tracks: 2,358 offline spectral windows and 16 isolated Chromium OfflineAudioContext renders of eight-second excerpts (eight baseline and eight adaptive). The isolated adaptive renders included -4 dB headroom; none exceeded full scale, compared with 56 above-full-scale samples in the unprocessed references. This is not a level-matched sound-quality comparison, a full player chain test, or a physical-device performance measurement. Maximum observed analyser/controller call time in that offline experiment was 0.5 ms. No audio or training data is distributed.
 

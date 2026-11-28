@@ -1,3 +1,30 @@
+# Development notes
+
+## What's new in 1.56 MASTER STUDIO
+
+- AUTO and adaptive EXTERIEUR use a dedicated local Web Worker for spectral statistics, the exact curve solver and stereo peak/RMS simulation. One in-flight analysis maximum; stale results after track changes, seeks or pauses are discarded. A synchronous fallback preserves playback if the Worker is unavailable.
+- The 8192-point stereo FFT, 250 ms analysis cadence when the Worker is available and keeps up, 42 candidate curves, seven EQ bands, gain limits and room impulses are unchanged. No mandatory rock preference or intensity slider; original audio is an eligible choice.
+- CONCERT LIVE reproduces Shield-77's own LIBRE preset: 100% mix, 1.25 s, NATURAL tone, 60 ms pre-delay. BACKROOMS: 100% mix, 3.50 s, DARK tone, 100 ms pre-delay. STUDIO ROOM remains independent.
+- Long reverb transitions avoid overlapping expensive convolutions, with a temporary direct path during warm-up. Inactive resampling processing is disconnected where supported. Durations up to 5 s remain available.
+- Playback/import race-condition fixes, pause/seek handling, additional manual EQ presets and reduced redundant computation since 1.43. Original interface and single-file offline design retained.
+
+**Software validation (1.56):** 32 exact Worker/main analysis comparisons; 120 exact long-room comparisons; 8 exact CONCERT LIVE preset comparisons; existing DSP, stability and visual checks. In a separate synthetic headless Chromium test with AUTO, BACKROOMS, DEEP + PUNCH, original audio quality and SHAKE, 120 sampled output windows had no silent window or media waiting event. One 24-frame comparison per version showed maximum main-thread analysis time of 7.9 ms (1.55) versus 2.1 ms (1.56). The Worker does not eliminate the cost of the convolution or guarantee physical audio continuity. The creator's physical Chromebook must still validate the reported dropouts. No music is distributed.
+
+## 1.44–1.55 development history
+
+- 1.44–1.48: progressive AUTO development from spectral correction to automatic candidate selection and stereo/dynamic analysis; no obligatory rock bias or manual intensity. Reference recordings were calibration examples, not independent genre validation.
+- 1.49: numerical-equivalent AUTO optimization, pause/seek and import-race fixes.
+- 1.50: exact biquad response refinement and adaptive EXTERIEUR.
+- 1.51: bounded multi-start AUTO refinement; compared with 1.50 on 2,537 spectra (2,373 improved, 164 equal, none worse on the same numerical objective). Listening quality is not established by this comparison. The four-channel concert experiment was subsequently replaced.
+- 1.52–1.53: short stereo concert experiments, superseded by the creator's preset in 1.55.
+- 1.54: BACKROOMS and serialized long-room transitions. Software comparisons preserved all 120 long-room configurations. The physical Chromebook and real-time dropouts remain unverified.
+- 1.55: CONCERT LIVE aliases the user LIBRE preset exactly; no changes to bass, pitch, volume or EQ.
+- 1.56: main-thread analysis offloaded to a bounded Worker. Results from stale epochs are rejected; one job in flight and automatic fallback on creation, message or analysis failure. The exact numerical algorithms remain unchanged. See AUTO-WORKER-TESTS.json and AUTO-WORKER-COMPARISON.json for measured results. These are synthetic browser tests, not device benchmark guarantees.
+
+## Current tests
+
+From the repository root, run `node test-dsp.cjs`, `node test-stability.cjs`, `node test-visual.cjs`, `node test-concert-preset.cjs` and `python test-auto-worker.py`. The latter requires Python Playwright, Chromium and ffmpeg. To check long-room regression against an archived v1.53 HTML file, use `node test-backrooms.cjs previous.html`. Existing older reports and development notes are historical.
+
 # Development notes (v1.16–v1.32)
 
 Historical development notes retained from the v1.32 README. Measurements describe their original test environments, not a current guarantee. They were not repeated as part of v1.33.
